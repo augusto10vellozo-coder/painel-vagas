@@ -51,7 +51,7 @@
 <header>
   <div class="wrap" style="padding-bottom:0">
     <h1>Painel de vagas — Cezar Vellozo</h1>
-    <p>E-mails prontos, portais e vagas internacionais. Copie, anexe o currículo e marque o que já saiu.</p>
+    <p>E-mails prontos, portais e vagas internacionais. Copie, baixe o currículo certo no próprio card e marque o que já saiu.</p>
     <p class="contato">
       Cezar Augusto Vellozo ·
       <a href="https://github.com/augusto10vellozo-coder">github.com/augusto10vellozo-coder</a> ·
@@ -227,6 +227,15 @@ const feitas = JSON.parse(localStorage.getItem("painel-cezar") || "{}");
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
+function pdfPath(cv){
+  if(!cv) return "";
+  if(/qa/i.test(cv)) return "curriculos/curriculo-cezar-vellozo-qa-pt.pdf";
+  if(/lowcode/i.test(cv)) return "curriculos/curriculo-cezar-vellozo-lowcode-pt.pdf";
+  if(/sistemas/i.test(cv)) return "curriculos/curriculo-cezar-vellozo-sistemas-pt.pdf";
+  if(/resume/i.test(cv)) return "curriculos/resume-cezar-vellozo-en.pdf";
+  return "curriculos/curriculo-cezar-vellozo-pt.pdf";
+}
+
 function card(d){
   const tags=(d.tags||[]).map(t=>{
     const c=/Vaga ativa|PcD/.test(t)?"ok":(/Exige residência|Vaga encerrada|Alto nível|Visto/.test(t)?"no":(/Stack parcial|Banco de talentos/.test(t)?"warn":""));
@@ -241,6 +250,8 @@ function card(d){
   if(d.assunto) btns.push('<button data-copy="'+d.id+'-a">Copiar assunto</button>');
   if(d.corpo&&d.corpo!=="—") btns.push('<button class="primary" data-copy="'+d.id+'-m">Copiar mensagem</button>');
   if(d.canal&&d.canal.startsWith("http")) btns.push('<a href="'+esc(d.canal)+'" target="_blank" rel="noopener"><button>Abrir</button></a>');
+  const pdf = pdfPath(d.cv);
+  if(pdf) btns.push('<a href="'+pdf+'" download><button class="primary">Baixar currículo</button></a>');
   return '<div class="card'+(feitas[d.id]?" done":"")+'" id="card-'+d.id+'">'+
     '<div class="top"><input type="checkbox" data-check="'+d.id+'"'+(feitas[d.id]?" checked":"")+'>'+
     '<div style="flex:1"><h3>'+esc(d.titulo)+'</h3><div class="empresa">'+esc(d.empresa)+'</div><div class="tags">'+tags+'</div></div></div>'+
