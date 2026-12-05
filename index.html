@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de vagas — Cezar Vellozo</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--azul:#1d4ed8;--verde:#047857;--ambar:#b45309;--vermelho:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{background:#0f172a;color:#fff;padding:24px 20px 20px}
+  header h1{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+  header p{margin:0;color:#cbd5e1;font-size:13.5px}
+  header .contato{margin-top:8px;font-size:13px;color:#e2e8f0}
+  header a{color:#93c5fd;text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--muted)}
+  .stat b{display:block;font-size:20px;color:var(--ink)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .card.done{opacity:.55}
+  .top{display:flex;gap:10px;align-items:flex-start}
+  .top input{width:17px;height:17px;margin-top:4px;cursor:pointer;flex:0 0 auto}
+  h3{margin:0;font-size:15px;line-height:1.3}
+  .empresa{color:var(--muted);font-size:12.5px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .tag{font-size:11px;padding:2px 7px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #e0e7ff}
+  .tag.ok{background:#ecfdf5;color:var(--verde);border-color:#d1fae5}
+  .tag.warn{background:#fffbeb;color:var(--ambar);border-color:#fef3c7}
+  .tag.no{background:#fef2f2;color:var(--vermelho);border-color:#fee2e2}
+  .row{font-size:13px}
+  .row b{color:var(--muted);font-weight:600;display:inline-block;min-width:70px}
+  pre{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px;margin:0;max-height:230px;overflow:auto}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:inherit;font-size:12.5px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  button:hover{background:#f3f4f6}
+  button.primary{background:var(--azul);border-color:var(--azul);color:#fff}
+  button.primary:hover{background:#1e40af}
+  a{color:var(--azul)}
+  .obs{font-size:12.5px;color:#374151;background:#fffbeb;border-left:3px solid #f59e0b;padding:7px 10px;border-radius:4px}
+  .nota{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:#374151}
+  footer{font-size:12px;color:var(--muted);margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+  @media(min-width:880px){.grid{grid-template-columns:1fr 1fr}}
+  @media print{.actions,button,.top input{display:none}pre{max-height:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <h1>Painel de vagas — Cezar Vellozo</h1>
+    <p>E-mails prontos, portais e vagas internacionais. Copie, anexe o currículo e marque o que já saiu.</p>
+    <p class="contato">
+      Cezar Augusto Vellozo · +55 (46) 92000-9568 ·
+      <a href="https://github.com/augusto10vellozo-coder">github.com/augusto10vellozo-coder</a> ·
+      <a href="https://linkedin.com/in/cezarvellozo">linkedin.com/in/cezarvellozo</a>
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="tot">0</b>ações</div>
+    <div class="stat"><b id="feitas">0</b>concluídas</div>
+    <div class="stat"><b>4</b>blocos</div>
+  </div>
+
+  <h2>1. Enviar agora — e-mails prontos</h2>
+  <div class="grid" id="g-email"></div>
+
+  <h2>2. Portais de grandes empresas</h2>
+  <div class="grid" id="g-portal"></div>
+
+  <h2>3. Internacional — checar elegibilidade</h2>
+  <div class="nota" style="margin-bottom:12px">
+    <b>Regra prática:</b> a maioria das vagas júnior no Canadá, EUA e Europa exige autorização de trabalho local.
+    Antes de aplicar, procure “must be based in”, “residents only” ou “right to work”.
+  </div>
+  <div class="grid" id="g-int"></div>
+
+  <footer>
+    Página pessoal · fora de buscadores (noindex) · atualizada em 04/12/2026.<br>
+    Textos revisados: IA declarada, sem número de teste, sem claim de implementação.
+  </footer>
+</div>
+
+<script>
+const P = {
+  nome: "Cezar Augusto Vellozo",
+  fone: "+55 (46) 92000-9568",
+  git: "github.com/augusto10vellozo-coder",
+  li: "linkedin.com/in/cezarvellozo"
+};
+const assinatura = `\n\n${P.nome}\n${P.fone} · ${P.li}`;
+
+const dados = [
+  // E-MAILS
+  { g:"email", id:"e1", empresa:"200DEV", titulo:"Dev Jr — Integrações", tags:["Enviar hoje","Integração"],
+    canal:"marisa.cardilli@200dev.com",
+    assunto:"Dev Jr Integrações — Cezar Vellozo (APIs, ERP, integração de sistemas)",
+    cv:"curriculo-cezar-vellozo-pt.pdf",
+    obs:"Anúncio de 05/11. Sem página de vaga: trate como candidatura espontânea.",
+    corpo:`Olá, Marisa! Tudo bem?
+
+Sou ${P.nome}. Vi o anúncio de Desenvolvedor(a) Júnior — Integrações, publicado em 05/11, e gostaria de me candidatar.
+
+Trabalho há anos na fronteira entre ERP e operação — não como desenvolvedor, mas como quem usa, configura e cobra do sistema. Na Pluma Agroavícola, respondo pelo faturamento de 200+ unidades consumidoras e pela conferência de dados de 200+ granjas e de uma frota de 700+ veículos. Sei onde a integração quebra porque vejo o outro lado: dado que não chega, que chega duplicado, que não fecha no fechamento. Antes disso, fui Analista de Atendimento ERP na CISS S/A, com alto volume de chamados.
+
+Estou em transição formal para desenvolvimento: curso Full Stack no DevClub (HTML5, CSS3 e JavaScript concluídos) e mantenho um CRM em JavaScript puro e uma API em Node.js com SQLite e testes, publicados no GitHub. Ainda não trabalhei com Digibee nem construí integração em produção — o que trago é o problema que a integração resolve.
+
+Currículo em anexo. Código: ${P.git}
+Disponível para remoto, CLT ou PJ.${assinatura}` },
+
+  { g:"email", id:"e2", empresa:"Locus Log", titulo:"Full Stack Júnior (logística)", tags:["Enviar hoje","Logística"],
+    canal:"vagastech@locuslog.com.br",
+    assunto:"Desenvolvedor Full Stack Júnior — Cezar Vellozo (logística + Node.js)",
+    cv:"curriculo-cezar-vellozo-pt.pdf",
+    obs:"Anúncio de 03/11. 'Interesse por logística' é diferencial — você tem três anos de frota e CT-e.",
+    corpo:`Olá! Tudo bem?
+
+Sou ${P.nome}. Vi a vaga de Desenvolvedor(a) Full Stack Júnior publicada em 03/11 e me interessei por dois motivos: a stack e o setor.
+
+Passei três anos em logística na Pluma Agroavícola, cuidando de frota de 700+ veículos e transportadores terceiros — custos, manutenção, abastecimento e conferência de CT-es. Sei onde o sistema dói para quem opera: filtro que não volta, relatório que não fecha, dado que chega incompleto.
+
+Em desenvolvimento, curso Full Stack no DevClub (HTML5, CSS3 e JavaScript concluídos). Trabalho com Node.js, APIs REST, SQL e Git em projetos próprios com apoio de IA — a especificação e a validação são minhas. TypeScript e React aparecem nesses projetos; NestJS e Prisma ainda não, mas estou estudando.
+
+Currículo em anexo. Código: ${P.git}
+Remoto, PJ, disponibilidade imediata.${assinatura}` },
+
+  { g:"email", id:"e3", empresa:"JOTAFÍ (Argentina)", titulo:"Desarrollador Junior", tags:["Vaga ativa","Espanhol"],
+    canal:"rrhh@jotafi.com.ar",
+    assunto:"Desarrollador Junior — Cezar Vellozo",
+    cv:"curriculo-cezar-vellozo-pt.pdf",
+    obs:"Única com página de vaga confirmada em 04/12. Aceita sem experiência; Oracle PL/SQL é o gap.",
+    corpo:`Hola:
+
+Soy ${P.nome}, desarrollador junior en formación, desde Brasil (100% remoto). Vi la búsqueda de Desarrollador Junior y quisiera postularme.
+
+Trabajo con HTML, CSS y JavaScript. Mis proyectos publicados: un CRM en JavaScript puro y una API en Node.js con SQLite y tests, con apoyo de IA en la implementación. En los proyectos con React y TypeScript uso IA como par de programación, con especificación y validación mías. Antes trabajé 7 años en operaciones y ERP, del lado de quien usa y configura el sistema, lo que me dio visión de proceso y de negocio.
+
+Tengo experiencia con SQL por el lado del negocio y estoy estudiando Oracle PL/SQL. Mi español es B1 y sigo estudiando; puedo trabajar como contractor/PJ si es necesario.
+
+CV en adjunto. Código: ${P.git}${assinatura}` },
+
+  { g:"email", id:"e4", empresa:"FullStack Brasil", titulo:"Dev Júnior (Angular/TS/Node)", tags:["Enviar","Stack parcial"],
+    canal:"valentina@fullstackbrasil.com",
+    assunto:"Desenvolvedor Júnior — Cezar Vellozo (Node.js, TypeScript)",
+    cv:"curriculo-cezar-vellozo-pt.pdf",
+    obs:"Anúncio de 13/10. Angular e SQL Server são gap; vale pela mentoria.",
+    corpo:`Olá, Valentina! Tudo bem?
+
+Sou ${P.nome}. Vi a vaga de Desenvolvedor(a) Júnior publicada em 13/10 e gostaria de me candidatar.
+
+Venho de 7 anos em operações e ERP, do lado de quem usa e configura o sistema. Em transição para desenvolvimento: curso Full Stack no DevClub (HTML5, CSS3 e JavaScript concluídos) e mantenho um CRM em JavaScript puro e uma API em Node.js com SQLite e testes. Nos projetos em React e TypeScript uso IA como par de programação — a especificação e a validação são minhas. Angular e SQL Server ainda estou estudando.
+
+Currículo em anexo. Código: ${P.git}
+Remoto, disponibilidade imediata.${assinatura}` },
+
+  { g:"email", id:"e5", empresa:"MBS", titulo:"Estágio ou Dev Júnior (20–30h)", tags:["Enviar","Meio período"],
+    canal:"diego@mbs.dev.br",
+    assunto:"Desenvolvedor Júnior / Estágio — Cezar Vellozo",
+    cv:"curriculo-cezar-vellozo-pt.pdf",
+    obs:"Anúncio de 04/08 — antigo. Carga de 20–30h cabe junto com o emprego atual.",
+    corpo:`Olá, Diego! Tudo bem?
+
+Sou ${P.nome}. Vi a oportunidade de desenvolvedor júnior/estágio 100% remota e gostaria de me candidatar.
+
+Venho de 7 anos em operações e ERP, em transição para desenvolvimento: curso Full Stack no DevClub (HTML5, CSS3 e JavaScript concluídos) e mantenho projetos publicados no GitHub — um CRM em JavaScript puro e uma API em Node.js com SQLite e testes, com apoio de IA na implementação. Tenho disponibilidade para 20–30h semanais e horário flexível.
+
+Currículo em anexo. Código: ${P.git}${assinatura}` },
+
+  { g:"email", id:"e6", empresa:"V360", titulo:"Retomada — Processos e Projetos Jr (PcD)", tags:["Vaga encerrada","Banco de talentos"],
+    canal:"[e-mail da recrutadora]",
+    assunto:"Retomada — Analista de Processos e Projetos Jr (PcD)",
+    cv:"curriculo-cezar-vellozo-sistemas-pt.pdf",
+    obs:"A vaga saiu do portal em 04/12. Cadastre-se no Banco de Talentos PcD e use esta mensagem curta.",
+    corpo:`Olá, [Nome]! Tudo bem?
+
+Sou ${P.nome}. Reapliquei em 12/11 à vaga de Analista de Processos e Projetos Jr (PcD) e vi que ela saiu do portal. Registrei meu perfil também no Banco de Talentos Afirmativo.
+
+Tenho 7 anos em operações, ERP e controladoria, com Administração concluída e projetos de automação com IA. Se houver previsão de nova abertura, gostaria de ser considerado.${assinatura}` },
+
+  // PORTAIS
+  { g:"portal", id:"p1", empresa:"Global Hitss", titulo:"Analista de Testes — exclusiva PcD", tags:["Remoto","Júnior","PcD"],
+    canal:"https://globalhitss.gupy.io/", cv:"curriculo-cezar-vellozo-qa-pt.pdf",
+    obs:"Todas as vagas da Hitss são elegíveis para PcD. Buscar 'testes' no portal.", corpo:"Candidatura pelo portal (Gupy)." },
+  { g:"portal", id:"p2", empresa:"Global Hitss", titulo:"Analista Desenvolvedor Low Code JR", tags:["Remoto","Júnior","Low-code"],
+    canal:"https://globalhitss.gupy.io/", cv:"curriculo-cezar-vellozo-lowcode-pt.pdf",
+    obs:"Superior completo — Administração atende. OutSystems entra como 'em estudo'.", corpo:"Candidatura pelo portal (Gupy)." },
+  { g:"portal", id:"p3", empresa:"SONDA", titulo:"Desenvolvedor Full Stack Junior", tags:["Remoto","Júnior"],
+    canal:"https://carrera.sonda.com/job/Sitio-Pau-Brasil-Desenvolvedor%C2%A0Full-Stack-S%C3%A3o/1452279800/",
+    cv:"curriculo-cezar-vellozo-pt.pdf",
+    obs:"C#/.NET é gap, mas o anúncio valoriza projetos pessoais. Confirmar na página.", corpo:"Candidatura pelo portal da SONDA." },
+  { g:"portal", id:"p4", empresa:"V360", titulo:"Banco de Talentos PcD", tags:["Remoto","PcD"],
+    canal:"https://v360.inhire.app/vagas/39c5d949-7150-4afa-9a5c-5866d9de47bf/banco-de-talentos-afirmativo-or-pessoas-com-deficiencia-pcd",
+    cv:"curriculo-cezar-vellozo-sistemas-pt.pdf",
+    obs:"A vaga de Analista encerrou; o banco segue aberto.", corpo:"Candidatura pelo portal InHire." },
+  { g:"portal", id:"p5", empresa:"TOTVS", titulo:"Suporte Júnior — FinOps e Moda (PcD)", tags:["Remoto","Júnior","PcD"],
+    canal:"https://atracaodetalentos.totvs.app/vempratotvs", cv:"curriculo-cezar-vellozo-sistemas-pt.pdf",
+    obs:"Duas frentes em andamento desde 18/11.", corpo:"Candidatura pelo portal da TOTVS." },
+
+  // INTERNACIONAL
+  { g:"int", id:"i1", empresa:"Reponto (Brasil)", titulo:"Junior Python Developer — exclusiva PcD", tags:["Remoto","Júnior","PcD"],
+    canal:"https://kickstartremote.com/remote-jobs/junior-developer-worldwide-remote-4713", cv:"curriculo-cezar-vellozo-pt.pdf",
+    obs:"Melhor combinação: remota, júnior, PcD e sem barreira de visto.", corpo:"Candidatura pelo anúncio." },
+  { g:"int", id:"i2", empresa:"MacroCoderz", titulo:"Junior Python Developer — mundial", tags:["Mundial","Júnior"],
+    canal:"https://macrocoderz.com/careers/python-developer", cv:"resume-cezar-vellozo-en.pdf",
+    obs:"0–2 anos; aceita bootcamp e career switcher. Python é gap.", corpo:"Formulário no site." },
+  { g:"int", id:"i3", empresa:"RECAST Agency", titulo:"Junior Developer — mundial", tags:["Mundial","Júnior","Alto nível"],
+    canal:"info@recast-agency.com", cv:"resume-cezar-vellozo-en.pdf",
+    obs:"Pede 1–3 anos e software em produção. Tiro longo.", corpo:"Enviar CV por e-mail, em inglês." },
+  { g:"int", id:"i4", empresa:"Feldwerk Digital (Alemanha)", titulo:"Junior Software Engineer — visto", tags:["Híbrido","Júnior","Visto"],
+    canal:"https://feldwerkdigital.com/jobs/junior-software-engineer-energy-data", cv:"resume-cezar-vellozo-en.pdf",
+    obs:"Prazo 04/12. Exige inglês C1 — é o bloqueio real.", corpo:"Formulário no site." },
+  { g:"int", id:"i5", empresa:"WELL Health (Canadá)", titulo:"Junior Software Developer", tags:["Remoto","Exige residência"],
+    canal:"https://www.jobs.ca/well-health-technologies-corp-tsx-well/jobs/junior-software-developer-remote-canada-f82b53b2adef",
+    cv:"resume-cezar-vellozo-en.pdf", obs:"Exige residir no Canadá. Referência de stack, não candidatura.", corpo:"—" },
+  { g:"int", id:"i6", empresa:"Pixoate (EUA/Canadá)", titulo:"Fresher Software Engineer", tags:["Remoto","Exige residência"],
+    canal:"https://pixoate.com/careers/fresher-software-engineer-canada", cv:"resume-cezar-vellozo-en.pdf",
+    obs:"Só aceita quem já está nos EUA ou Canadá.", corpo:"—" }
+];
+
+const alvo = { email:"g-email", portal:"g-portal", int:"g-int" };
+const feitas = JSON.parse(localStorage.getItem("painel-cezar") || "{}");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function card(d){
+  const tags=(d.tags||[]).map(t=>{
+    const c=/Vaga ativa|PcD/.test(t)?"ok":(/Exige residência|Vaga encerrada|Alto nível|Visto/.test(t)?"no":(/Stack parcial|Banco de talentos/.test(t)?"warn":""));
+    return '<span class="tag '+c+'">'+esc(t)+'</span>';
+  }).join("");
+  const linhas=[];
+  if(d.canal) linhas.push('<div class="row"><b>Canal</b>'+esc(d.canal)+'</div>');
+  if(d.assunto) linhas.push('<div class="row"><b>Assunto</b>'+esc(d.assunto)+'</div>');
+  if(d.cv) linhas.push('<div class="row"><b>Currículo</b>'+esc(d.cv)+'</div>');
+  const btns=[];
+  if(d.canal&&d.canal.includes("@")&&!d.canal.startsWith("[")) btns.push('<button data-copy="'+d.id+'-c">Copiar e-mail</button>');
+  if(d.assunto) btns.push('<button data-copy="'+d.id+'-a">Copiar assunto</button>');
+  if(d.corpo&&d.corpo!=="—") btns.push('<button class="primary" data-copy="'+d.id+'-m">Copiar mensagem</button>');
+  if(d.canal&&d.canal.startsWith("http")) btns.push('<a href="'+esc(d.canal)+'" target="_blank" rel="noopener"><button>Abrir</button></a>');
+  return '<div class="card'+(feitas[d.id]?" done":"")+'" id="card-'+d.id+'">'+
+    '<div class="top"><input type="checkbox" data-check="'+d.id+'"'+(feitas[d.id]?" checked":"")+'>'+
+    '<div style="flex:1"><h3>'+esc(d.titulo)+'</h3><div class="empresa">'+esc(d.empresa)+'</div><div class="tags">'+tags+'</div></div></div>'+
+    linhas.join("")+
+    (d.corpo&&d.corpo!=="—"?'<pre id="'+d.id+'-m">'+esc(d.corpo)+'</pre>':"")+
+    '<div class="actions">'+btns.join("")+'</div>'+
+    (d.obs?'<div class="obs">'+esc(d.obs)+'</div>':"")+
+    '<span id="'+d.id+'-c" hidden>'+esc(d.canal)+'</span>'+
+    '<span id="'+d.id+'-a" hidden>'+esc(d.assunto)+'</span>'+
+    '</div>';
+}
+
+dados.forEach(d=>{ const c=document.getElementById(alvo[d.g]); if(c) c.insertAdjacentHTML("beforeend",card(d)); });
+
+document.addEventListener("click", async ev=>{
+  const b=ev.target.closest("[data-copy]"); if(!b) return;
+  const el=document.getElementById(b.dataset.copy); if(!el) return;
+  try{ await navigator.clipboard.writeText(el.textContent); }
+  catch(e){ const t=document.createElement("textarea"); t.value=el.textContent; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const o=b.textContent; b.textContent="Copiado!"; setTimeout(()=>b.textContent=o,1400);
+});
+
+document.addEventListener("change", ev=>{
+  const c=ev.target.closest("[data-check]"); if(!c) return;
+  feitas[c.dataset.check]=c.checked;
+  localStorage.setItem("painel-cezar",JSON.stringify(feitas));
+  const cardEl=document.getElementById("card-"+c.dataset.check);
+  if(cardEl) cardEl.classList.toggle("done",c.checked);
+  contadores();
+});
+
+function contadores(){
+  const t=document.getElementById("tot"), f=document.getElementById("feitas");
+  if(t) t.textContent=dados.length;
+  if(f) f.textContent=Object.values(feitas).filter(Boolean).length;
+}
+contadores();
+</script>
+</body>
+</html>
